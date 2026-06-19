@@ -1,0 +1,904 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atölye · İş Takip</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Atölye">
+<meta name="theme-color" content="#F5F6F9">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAVpUlEQVR4nO2daXRcxZXH/7eqXi/aMF5IMLbJgh1sk4nxgjdZ8o5syDBsDouN2eYkOSFs2Zf5MDOZkwxhMjlzcs5MJmyRscE2hCEBr2AhS/KOYSZ4I0DiDQjYBqvV3a/7vVc1H97r1mtJz2iz+0mq3+GDD0Z6Rfevb926daua5L9eBY2mI1ixB6AJL1oOTSBaDk0gWg5NIAJKFXsMmpCiI4cmEC2HJhAthyYQAZ1yaAIQStuhCUBPK5pAtByaQHTOoQlEQNuhCUBPK5pAtByaQHTOoQlERw5NILoIpglERw5NIFoOTSA6IdUEoiOHJhBdIdUEoiOHJhCdc2gC0ZFDE4iWQxOIrpBqAtE5hyYQPa1oAtFyaALRRTBNIDrn0ASipxVNIFoOTSBaDk0gugimCUQnpJpA9LSiCUTLoQlEy6EJRN8mqAlERw5NIFoOTSBaDk0gus7hoaAI5P3R+8NAR1dIcxBTAKBADFIWezShQBR7ACGACIzDTEIpMAbHRrwcSkENdEUGthxEIAY7i+THNHwMn3snyofIV2rlwSYYEURKoORAXuoPSDncpIJx2BbM0zT4IjZ7Oa/8CqKlANjnJsq965zG1erYAU8R6UCpAZiHUOYfZhd7DOccxiEdpJpx3jA+Ywmbei2VnQ8AUoIAEIjg2PL1Tc7WJ9Wxg4iXQUQhnYHWUjnA5GAcSiLVjHgF+9J8Xr2Mho4EAOmAsdZFinTAOACYSafpabnreXXqOGJl4AakU7TBn3MGjBzEAMBMgBts8tW88ia64LMAIB0QA3U0Z+QUUS0fyZ3POdvW4PSHKKnwAs8AYADI4b73ZhIAGzOVVS9jn58EnFGLVhSk9BQ5cdSpXyH/9yWYLYiXA+j3yxnK/Hh2scdw1nAXI9kUshm6ZDJfcDe7ZArQSS18uMtaV5G//tmp+63cux4AYmVAf1aEzB9XF3sMZwEiEIdlqqzJRo4VlTexy2u8hAO5Kaar+BSRf9rtNKyUb+4AgGhpfy2K9MelLOOwszA/xrCLjQV/zydcCS4AQMluauHiCqcUoNjoKWz0FPnWbmfzb5y39lAkhki8/xVF+lfkYBzSRrqFBg/nV/wdm349lQ4CfKuP3iIfgaTjvLbBaXxaHj1AkRiMGJTTbxQh80f9Qg7GIR2VTlC8XFTdymbckCtd9LYWfvKhyLGd1zbam3+DDw8jVgYRgZT9oCjSp+VQAIExKAWzBdFSPmEhn3UzfeqT1qi9S37Fm/xYbn/W2fmc+ug9xMrARK5u1ldrq2T+qKrYY+guXumiBURs3Cyx6J5zrYUfX1HEqXvC2fE7lUlSrBysD+/x9k053Pc+kwIUGzONV93KRl8BFEmLPG1WvA1POa9vRCaJWDkIfVERMn/Yp+TIlS6UnWUjxonF97AvTAPg5YDF0sKPUt7WP6D++md73a/k/gZAIVrW5xTpO3J42+sZlTXZiLF81s388ivBRY9KF2ePgqLILqfeLYoQoiV9qChC6R/OKvYYPhEC47AzyKRo0KfF/Dv51Gt7p3RxtvHFM3lou73uV/LoAQgD0b7RKRJ6Obw1ajM7fziffh2fdv25WKP2LvnY5tjOaxvshqfk0f0UjUNEQ65IKOVwV3/EIR1lJihezi+/Uiz8KlUMBQAp3Rm9j+Eritj1TzpNa9SpdxEthRGBdMK54KX0D8InB2NQUOkExUr45TWi6mb61OeAYi9GegX/inf7s87236mP3kU8pG0AIZMjX7pgjI2ZKmq+xkaOB9weLerbWvjJK9J8wt74a+e1jW5tN2yKUPoHlcUeQw6v60KxsZWiemkoShdnj4KiyDv21qecvetVOkElFcUeWSvhkYOgHDZyHK9eysdXA26qr0K9GOk5vqKIPHbQrvutPLQtPLUQBoVQ/ANAKhoyio36ojc0JcOYpPUuRIByFyxs+Gh20aUAg1LFfzvcD2b6+yGJHAARUqdRNkRU38KnX0dlg4E+tWTtKvlEyrGdvRvsLb+Vxw9Q6aDwfCTCJAcAxuFYKp2gIReJadeJqlsQKwX6nSK+qq6z5wW7fpU8uh9GlCLxcCWkqe/PLPYYCsmdQlPpBBs51ph9G5+4CFz4p+c+jFv1ypXVrbpauX8rRDScNVNKfS9kcri451czKWVn2MhxRtWtfMrVAEK6k9IZ/LnnW3usLU/IQzsgZZjP5YZVDpf81rydYeOqjDm3sTF9cH3r34R7/x176ypn1+/hWOHfyg+lHO7ckX/VXA/SCTDGxkwzFn2djXIrY31BEX+9a8N/2Xs3eMUMYq3phft/EaZswyVscigQg9kCALEyELU2Y7ovcaqZYqV8Yo2oupV9Otw19dZK+Sln27P29mflqXcpXu5rH2wNjcq2KF4GUKjaCin1vRnFHkMOBTCGTErMv1N9eNh+bRMB3tkyN4oU7saJiTWi5mtUMQwI2XImvzXo2HZdrd24Wp56l/x7bAAYgRgyKWVl+Gcn8MsXWi89hqwZqow7TNc+EUM2TReONhZ/AwCfdr39ygp5cDuUL2tTDgAqGQTpWA1rnP2NfMYNYsb1YSmKuOf0GYNjO3vXW/Wr5JF9FI1T6flQEo4D+HJtK8NGjTeqbhETr4SIyA8OO42rUXp+eOYXSn03NJGDcSQ/itz+EJ9YA8dx23nkmzutLf71ni+xZxx2VplJNmS4qPyKmHOb1wFUlD19t55LBMB5fbO1+RF59ACJSMEatWCVPs6Y61+lS3XyuPnwzUBubgkBoZGDMWTSbPjo6P214BwgKJXfiXV2/8H7FHovd04R91NomSqTZqPGG9W35F5u6U1S5wB/6eLNnVbdCnlwG4gKjknmtTCTbMhFfPp1RvUt3lFbN9pJCcastf9iNzwdnuBBye9OL/YYALhh4+PI8ofEpEUFs4OvxmzvXW/Xr5RH9qGNIu7plUwKdpaNGm9cfS+/dAZw9rfu/KWL99+xXvgPZ189lCo8YO3qm1GZJBtykZhxvZhxQweToJRgJD88mnn4JjfIhCF6UPI7IZCDSGVNPnx09IEVxDnA2ibs+dfRse1X1wVEETfzTwLgl84Qc5bxMVO9n3U/uL1Im9JF/Ur71fXeQZV86SLfEW2mPC1m+rVgbVclUoKx7JqfWA1PUziCRzjkYFwlP4re/vO2YaMNBYqst+tXOq2K5Od1BkCZLUTEx1cbX743t+LtvXahXE6jWk5Zmx+ztz2jzGTbVp3WfKidFoF3xXjBw/z5TUAoYkcI5CCmsmk+fHTsgRXoMGy0oVARq36lPLqfIjEI3yFmxqGUMhMULRWTFonqXiqK+EoXdtMz9ja3dJE/+Qjv0dJW6RY2eHhntWj9/eEKHiGQg3GVOBm9/SEx5eourEX9imx/1tr0iDz1HsVKClq686erY6Vixg3Ggju7v+L1ly7aPK5Ai4DHddJIKUEkP/yL+dBNYajsUfLb04r5fMZUJsU/OyF23+Pw3bHUWdp8lJuekSePU6wUItJeEe+jXLmka4cb3NIFMUjH3vOi9UouUBkx7wpK3yOopEJMrBGzl3YzUCkJJcGE9ftfZjc9QqWDihs8ii0HEWyLho005t0hJtWAG0DXP9m+JOBMithZZbawCy42Fn1dTFr8yUURf9fFoZ3Whv903txFRqwgxfFf/TBpkU+LLqY4/jLJoR3Wy0/It/ZARIq7iV9sOQAQwcp45cLZt3pvW1e7N/z9ukGKuEWRrKmyae9Zk6/y7oJqUxTxlS6cQzvtulrnwDYFUMxXujhTtOjK4qiDZzUppbxnFZUQyIHcqi+TUnaWjxovZi8VV3wZQJdrWUGKxMsgInDsgmdZJh9zhbHo696KN9+y6lujWpsfdXa/oADyly4Yh5Iq1dwuWvRAiz/ttl9+3Dm4XUmHYmG5qpCS3wqBHC5EIKYyKdgZPr7KmHc7/4L7tvUgiiRO2U3PWPWr1OkPqOQ8cJ47XkZgTKVbAPCxM425y/gXWl8H+f47Vt2Tzt71Kt3inRVwSxfu5JVOgBvGtGt6RQv5/ttW3Up75/NwLPLvMoYAavnW1GKPoRBiIFLpBBHjY2cYc2/j+UsWuquI/PCItfkxe+9GlW4uKEjkiyKAmHKVUfNVKh1k1a+yttS2PWXkHsIzEyAuxk435t/JR+dvreyJFk/ar67voMMjHIRPDgCMtW7NE+81RfxvRsEbz6GUSp6m84ZSNC4/OEzxCnBR8LftR9JbWsTLwQ0oGTYzEEY5iJTZAoBi5eAcToAiXdo06aQijgUpYUQ/QYvuPD2/BVP4dGFASjfZ8uaUMBEmOZRX9ogsvFt+cNjeuwFA/v1T6QSxs/DZTfkUcVee+Xt52j+xR3HrHatuhf3qBpVq9hJkpZBJKivDPzdBTKzJbnoU2XSomn2o5cHQyOFuv114SfwHawE4B3dYW9x1naR4hdtlqcwWAvEvzo5ccx/79OeB3lBkz3plJileBnL7BJjKJEkpPnamMa8XtFAtp6xNj1qNa5XZ4k0igKfFqMuMOUvFpBqISOapf7S2rqYyt/AVik5BannwimKPIQfjquWj2F3/5m2/cQG3IvTSE/Yb9WREES1xu0pVOkGxMjF5kTFnaa8okn3+l84f6xUUMaHsDB81PnLN/XzsTKCnayWrca3dtNbbgnG1sDIqneAjxxnz7xCTF4Eb7o/Ik8fSP1sChGLLzSU0cnjbb2Pi317ZvtnH3vl7q25F6x4sERxbpRMUr+gtRZxDO6zNj8nEycjc5WLy4u50DLXRommt3bhWnjxGsVIYMQCwTGUm2ZARYuYNxpyl1K7ZJ/P0P1v1q6is+FtuLqGRIx82Ji8ObPbZs86qW+Ec3keGq4jbctdCJRVi0iJjzlJ2YV6RLu5o5ErXrY/uUq9hh9Hi5DGKliISA4CsqcwkGzpCzLzRqLyRyoOafY6kf7YkPP3n1PJACOQghmyaDR8T/87Kjnft/Xuwu9f5okgpiLzjtfko0j1FpAQjgLq+s+MUaNG4Vp48TtGSVi0ySTZkhKgs1KL92Nzg8VSIggclHphS7DG4YePj+N0Pi8lXdbbZZ/eL2bonnSNvdKDIpJrIwrvYsFHej3Rt77srH9u8FmaLVbfCanw2N4lECVBWxm32MSpvNCqXnEkL77d5wSP10xsBeNlxUQmBHF6P4JiS76zqarOPtftFq26Fc2Q/RWLeJ9WxVfI0DbogMvvWTr0l3aN1DJa1Z521+XHn6H6Kl8OIuv9SpVto8PBIJ7Vo/bUSjJlP/VNIgkcI5GBcJU7G7nrYuOJvu9fsYzU9k93wa3nqvVwwJ1gZZSbYkBGd/dR2ng7U3OetpAAvTY6VGpVLIlfe3c1mnw/+kvrpDSBe9MyDEvcXVQ7GlJnin59Q8mAtoOBI8G7P92ushsI0MLc6MCpvNGb1WJH2WhzeRyKCWClAcLIq3ULxcjFlcWTOsu7nPZBgIvM/v8iu/02u5lE0ii0HEWyLDRtpLLzLcBf96Eazj0+RhjVWY7uVQqYjRTr/CF+PYIEW7orJyapUgkoqxOTFkbl5LbrY7OP7752D27ObH7f/tJuK3uyTuH9yER8P5Jp9shn+mcuMOcuMKVf1tNnHU2RNTpE4oHyKLOmCIvkewVYt3vC0YAy21ZEWPai1HNyRffkJe38TlAxFs0/x5UBhs8/FlxlzlxlTrwF61uzjVyReDhEFFCxTmSk2+MJIzVeNyhtznYLtT5EoSF8Jbn9T9vl/b9XCLeSnTlP8vF7T4s1d2c2P2vu3QTkUmns7wiEHckfs3fsIrIy4rDqy4E5+aY/3NRKnrMY12bon1cdus48A4H5rJB813pibC1T5nwL8b7BzcEf2pSfsA01wewTzxXtuiOnX9ooW8r23s1tW2NufU16zD0GF5bZrStwXDjny5Jp9QEyMmxmZf3vPFZEfHMluetTes16lmqmk3Ju2cl2Jxvzl4ktzvWK2i5Vx3nk9u/lxe38TpOPfGQbjYtyMyMK7eOsdQz3TYvc6lWqm0lA2+4RODpfc9edgTIyrNOYvF5dOB3qmiPdmvOgpIiJQUqWTkA4bNoqGXiQumQQunKMH5fFD8uS7sEyKV3g9JbmRtMraUy1qPS1KygvORIUJar5vUrHHEEyhIpH5t7cq0u1mn/fezm6ptfyKSAnLVLYF2wIALkgYMKLgoo0WPRA01+xT8PSQ3oefJ9xyuLgdWe3fpB5/dq3d61TqNJVUgAkoCSKAvD94T+Tu1NY7cevlWmtP39DChZrvDb0cLrmmPYAZfzM7eu2DvZMMvlxr7X7ROwnt3chFykwCEONmRhb0ghYqcSqz4b+thjUdnLcON31HDpdcFKFYmTFlcWTebb2iSOa5X1j/9wrcZh8rwz9zWfTaB8S4SqCnWmS3rrYa1siT71JJWWhziyD6mhzuIo8xSMctQBlTFkfmLe+5IvbBHdmNj6jmE5EFd+QKcT2qsnhanDhG8dLceetwrFA7DTXfO7HYY+gu7vKyVZHb2IWXAMVv9sluXW01rJYnvO37EN5b3Umo+Zt9Vg6XNorM764iBc0+7a7dOdMPOgVabF3tRQsjCtlXtXDp+3K4FCiyKHLl3eyCi4Fz1+yTfanWalgrTxyleGnB7Qx9mf4ih4urSPI0DfpUZO7SSNUSKh8CnOVmn10vZjc95hzeRyXlMCJ9PVr4odPfvLzYY+htuICdVakEGzoyUrUkUnXT2Wn2saxdL2RernUOv+E1+/SLaOGHTt/T7+SAd4gebhfn0JGRWUsi1T1WpI0WL9U6h9+AiFCsBDKk34nRQ/qpHC7usjavSFWhIt1p9inUok99MX036NdyuOQv9OmGIv5mn11/GDhauAwAOVxaJ5oUG3xh9KqvRWZ9pbPNPvsazN/9wvnLH2FEKZTft3WWoNP3TCj2GM4VyndXejbNL74sOm+5MfXLBc0+bqU8V2O1D2zLbHrc3tcIyl0I5saSgQGd/saEYo/hnOO/X+riL0YX3CEmzKO4v9nHtN9+PbPxUXtfA6T0bs7o75NIewakHC5uy5npNfuwYSPE6Cng3DlywDl+SJ04rrImlVSE8wu2zg0DWA4XYiDAynTQ7BO+vr1zjCj2AIqMUg4pgoiQiOaKH8rdplfKpoGTX3SEUAMj8T4DKvdt8h3/1QAmRDdQacKGlkMTiJZDE4gYIMU+TTfQkUMTiJZDE4iWQxNImL6uXBMyxACv82jOgJ5WNIFoOTSBaDk0geiEVBOICMvXN2jCh55WNIFoOTSB6JxDE4iOHJpAdIVUE4iOHJpAdM6hCURHDk0gugimCURHDk0gWg5NIDoh1QSiI4cmEF0E0wSiI4cmEJ1zaALRkUMTiJZDE4iukGoC0TmHJhA9rWgC0XJoAtFyaALRtwlqAtGRQxOIlkMTiJZDE4gugmkC0UUwTSB6WtEEouXQBKLl0ATy/0xiKiLtEfeUAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6F9;
+  --surface:#FFFFFF;
+  --surface-2:#F7F8FB;
+  --ink:#1F2130;
+  --ink-2:#565A6E;
+  --ink-soft:#9498A8;
+  --line:#EDEEF2;
+  --line-2:#E1E3EA;
+  --accent:#EC6026;
+  --accent-2:#D9521B;
+  --accent-wash:#FBEDE4;
+  --green:#2EA56A;
+  --green-wash:#E7F5EE;
+  --amber:#DD9F2A;
+  --amber-wash:#FAF1DC;
+  --blue:#4279E6;
+  --blue-wash:#EAF0FE;
+  --purple:#7A61D6;
+  --purple-wash:#EEEAFA;
+  --red:#DC4F47;
+  --red-wash:#FBEAE8;
+  --grey:#9CA0AE;
+  --grey-wash:#EEF0F3;
+  --bar:#C7CAD6;
+  /* dark sidebar */
+  --sb-bg:#1A1C26;
+  --sb-ink:#C9CCD8;
+  --sb-ink-soft:#7B7F92;
+  --sb-line:rgba(255,255,255,.06);
+  --sb-hover:rgba(255,255,255,.05);
+  --sb-active:rgba(236,96,38,.16);
+  --r:16px;--r-sm:12px;--r-xs:9px;
+  --sb:256px;
+  --shadow:0 1px 2px rgba(20,22,32,.04),0 8px 24px rgba(20,22,32,.06);
+  --shadow-sm:0 1px 2px rgba(20,22,32,.035);
+  --f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{margin:0;height:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-weight:500;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;letter-spacing:-.005em}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink);font-weight:600}
+a{color:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:10px}
+
+.app{display:flex;min-height:100%}
+
+/* ---------------- SIDEBAR (dark) ---------------- */
+.sidebar{width:var(--sb);flex:none;background:var(--sb-bg);border-right:1px solid var(--sb-line);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.brand{display:flex;align-items:center;gap:12px;padding:22px 20px 18px}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#FF8A4C,var(--accent));display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 6px 16px rgba(236,96,38,.4)}
+.logo svg{width:20px;height:20px}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.brand small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sb-ink-soft);margin-top:1px}
+.nav{flex:1;overflow-y:auto;padding:6px 14px 14px}
+.nav-group{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--sb-ink-soft);padding:18px 12px 8px}
+.navitem{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:var(--sb-ink);font-size:14px;font-weight:600;margin-bottom:2px;position:relative;transition:background .15s,color .15s}
+.navitem svg{width:19px;height:19px;flex:none;stroke-width:1.9;opacity:.85}
+.navitem:hover{background:var(--sb-hover);color:#fff}
+.navitem:hover svg{opacity:1}
+.navitem.on{background:var(--sb-active);color:#fff;font-weight:700}
+.navitem.on svg{opacity:1;color:var(--accent)}
+.navitem.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.navitem .badge{margin-left:auto;font-size:10.5px;font-weight:800;background:rgba(255,255,255,.08);color:var(--sb-ink);border-radius:100px;padding:2px 8px;min-width:20px;text-align:center}
+.navitem.on .badge{background:var(--accent);color:#fff}
+.sb-foot{border-top:1px solid var(--sb-line);padding:12px}
+.profile{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:12px;width:100%;text-align:left;transition:background .15s}
+.profile:hover{background:var(--sb-hover)}
+.avatar{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#6E7BE6,#9176E6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.profile b{font-size:13.5px;font-weight:700;display:block;line-height:1.2;color:#fff}
+.profile span{font-size:11.5px;color:var(--sb-ink-soft);font-weight:600}
+.profile .chev{margin-left:auto;color:var(--sb-ink-soft)}
+
+/* ---------------- MAIN ---------------- */
+.main{flex:1;min-width:0;margin-left:var(--sb);display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(245,246,249,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:18px 34px}
+.burger{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line-2);background:var(--surface);place-items:center;color:var(--ink-2)}
+.page-title{font-size:22px;font-weight:700;letter-spacing:-.025em}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;border-radius:12px;padding:11px 16px;transition:transform .1s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(236,96,38,.32)}
+.btn.primary:hover{background:var(--accent-2)}
+.btn.ghost{background:var(--surface);border:1px solid var(--line-2);color:var(--ink)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn svg{width:18px;height:18px}
+.content{padding:32px 34px 72px;max-width:1300px;width:100%}
+
+/* segmented period */
+.seg-tabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;box-shadow:var(--shadow-sm)}
+.seg-tabs button{padding:8px 18px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--ink-soft);transition:.15s}
+.seg-tabs button:hover{color:var(--ink)}
+.seg-tabs button.on{background:var(--ink);color:#fff}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+.card-pad{padding:26px 28px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.card-h h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.card-h .sub{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:2px}
+.link-more{font-size:13px;font-weight:700;color:var(--accent);transition:.15s}
+.link-more:hover{color:var(--accent-2)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:border-color .15s}
+.kpi:hover{border-color:var(--line-2)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.kpi-top .lbl{font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.kpi-ic{color:var(--ink-soft);display:flex;opacity:.7}
+.kpi-ic svg{width:17px;height:17px;stroke-width:2}
+.kpi .val{font-size:28px;font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--ink)}
+.kpi .val small{font-size:15px;font-weight:700;color:var(--ink-soft)}
+
+/* dashboard grid */
+.dash{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+.dash-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+
+/* welcome */
+.welcome{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow-sm)}
+.welcome .eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px}
+.welcome h2{font-size:24px;font-weight:700;letter-spacing:-.035em}
+.welcome p{color:var(--ink-2);font-weight:500;margin:8px 0 0;font-size:14px;max-width:75%;line-height:1.55}
+
+/* SVG charts */
+.svgchart{width:100%;height:auto;display:block;overflow:visible}
+.svgchart .ax{font-size:11px;fill:var(--ink-soft);font-weight:600;font-family:var(--f)}
+.svgchart .bv{font-size:11.5px;fill:var(--ink-2);font-weight:700;font-family:var(--f)}
+.svgchart .bl{font-size:11.5px;fill:var(--ink-soft);font-weight:600;font-family:var(--f)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+.legend span{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.legend i{width:11px;height:11px;border-radius:4px;display:inline-block}
+
+/* list rows */
+.row-item{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.row-item:last-child{border-bottom:none}
+.row-date{width:46px;flex:none;text-align:center;border-radius:10px;background:var(--surface-2);padding:6px 0;border:1px solid var(--line)}
+.row-date b{display:block;font-size:17px;font-weight:700;line-height:1}
+.row-date span{font-size:10px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+.row-main{min-width:0;flex:1}
+.row-main b{font-size:14.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-main span{font-size:12.5px;color:var(--ink-soft);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;padding:4px 11px 4px 9px;border-radius:7px;white-space:nowrap;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.pill i{width:7px;height:7px;border-radius:50%}
+
+/* inbox */
+.inbox-add{display:flex;gap:8px;margin-bottom:12px}
+.inbox-add input{flex:1;border:1px solid var(--line-2);background:var(--surface-2);border-radius:11px;padding:11px 13px;outline:none;font-weight:600}
+.inbox-add input:focus{border-color:var(--accent);background:#fff}
+.inbox-add button{width:44px;flex:none;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.inbox-item{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+.inbox-item:last-child{border-bottom:none}
+.chk{width:21px;height:21px;flex:none;border-radius:7px;border:2px solid var(--line-2);margin-top:1px;display:grid;place-items:center;color:#fff}
+.chk.on{background:var(--green);border-color:var(--green)}
+.inbox-item .txt{font-size:14px;font-weight:700;line-height:1.4}
+.inbox-item.done .txt{text-decoration:line-through;color:var(--ink-soft);font-weight:600}
+.inbox-item .x{margin-left:auto;color:var(--ink-soft);opacity:0;transition:.15s}
+.inbox-item:hover .x{opacity:1}
+
+/* entity grid cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(294px,1fr));gap:18px}
+.ecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:border-color .15s,box-shadow .15s}
+.ecard:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
+.ecard .strip{display:none}
+.ecard-pad{padding:22px 22px;flex:1;display:flex;flex-direction:column}
+.ecard-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ecard h4{font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;word-break:break-word}
+.ecard .meta{font-size:13px;color:var(--ink-soft);font-weight:600;margin-top:3px}
+.ecard .money{font-size:16.5px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.ecard .note{margin-top:12px;font-size:13.5px;color:var(--ink-2);font-weight:500;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.ecard .foot{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ecard .acts{display:flex;gap:3px;margin-left:auto}
+.iconbtn{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--ink-soft)}
+.iconbtn:hover{background:var(--surface-2);color:var(--ink)}
+.iconbtn.dng:hover{color:var(--red);background:var(--red-wash)}
+.linkchip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:7px 12px;border-radius:8px;text-decoration:none;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:.15s}
+.linkchip:hover{border-color:var(--line-2);color:var(--ink)}
+.linkchip svg{color:var(--accent)}
+
+/* table-ish for invoices */
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:hidden}
+.trow{display:grid;grid-template-columns:1.3fr 1.5fr 1fr 1fr auto;align-items:center;gap:14px;padding:17px 24px;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:none}
+.trow.head{background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.trow b{font-weight:700}
+.trow .c-mut{color:var(--ink-soft);font-weight:700;font-size:13.5px}
+
+/* mini summary chips row */
+.sumrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:24px}
+.sumcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:18px 20px}
+.sumcard .l{font-size:11px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+.sumcard .v{font-size:23px;font-weight:700;letter-spacing:-.035em;margin-top:9px}
+
+/* empty */
+.empty{text-align:center;padding:60px 24px;color:var(--ink-soft)}
+.empty .ic{width:58px;height:58px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 16px;color:var(--accent)}
+.empty h3{color:var(--ink);font-size:17px;font-weight:800;margin:0 0 6px}
+.empty p{margin:0 auto;font-size:14px;max-width:320px;font-weight:600;line-height:1.5}
+
+/* loader */
+.loader{display:grid;place-items:center;height:60vh;color:var(--ink-soft);font-weight:700}
+.spin{width:30px;height:30px;border:3px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:rot .8s linear infinite;margin-bottom:14px}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* sheet/modal */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(43,45,58,.45);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:20px}
+.scrim.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:24px 24px calc(20px + env(safe-area-inset-bottom));animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.sheet h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:2px 2px 20px}
+.field{margin-bottom:16px}
+.field>label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:7px;letter-spacing:.01em}
+.field input,.field textarea,.field select{width:100%;padding:12px 14px;background:var(--surface);border:1.5px solid var(--line-2);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+.field textarea{resize:vertical;min-height:90px;line-height:1.5;font-weight:600}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-wash)}
+.frow{display:flex;gap:12px}.frow>*{flex:1}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.seg button{flex:1;min-width:fit-content;padding:11px 10px;border:1.5px solid var(--line-2);border-radius:11px;background:var(--surface);font-weight:800;font-size:13px;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;gap:7px}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg button .dot{width:9px;height:9px;border-radius:50%}
+.sheet-acts{display:flex;gap:12px;margin-top:6px}
+.sheet-acts .btn{flex:1;justify-content:center;padding:14px}
+
+/* menu pop */
+.menupop{position:fixed;z-index:90;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);min-width:220px;overflow:hidden;display:none}
+.menupop.open{display:block}
+.menupop button{display:block;width:100%;text-align:left;padding:13px 16px;font-size:14px;font-weight:700}
+.menupop button:hover{background:var(--surface-2)}
+.menupop button.dng{color:var(--red)}
+.menupop hr{border:none;border-top:1px solid var(--line);margin:0}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:100px;font-weight:800;font-size:14px;z-index:100;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.scrim-nav{position:fixed;inset:0;background:rgba(43,45,58,.4);z-index:45;display:none}
+
+@media(max-width:1080px){.dash{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,.15)}
+  .app.nav-open .sidebar{transform:none}
+  .app.nav-open .scrim-nav{display:block}
+  .main{margin-left:0}
+  .burger{display:grid}
+  .trow{grid-template-columns:1fr auto;gap:8px}
+  .trow .hide-sm{display:none}
+}
+@media(max-width:560px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .content{padding:18px 16px 60px}
+  .topbar{padding:12px 16px}
+  .page-title{font-size:20px}
+  .welcome p{max-width:100%}
+  .welcome .deco{opacity:.4}
+  .top-actions .btn-label{display:none}
+  .btn.primary{padding:11px}
+}
+</style>
+
+<div class="app" id="app">
+  <div class="scrim-nav" id="scrimNav"></div>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></div>
+      <div><b>Atölye</b><small>Tasarım Stüdyosu</small></div>
+    </div>
+    <nav class="nav" id="navList"></nav>
+    <div class="sb-foot">
+      <button class="profile" id="profileBtn">
+        <div class="avatar" id="avatarText">T</div>
+        <div><b id="profName">Tasarımcı</b><span id="profStudio">Atölye Stüdyo</span></div>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="burger" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <div class="page-title" id="pageTitle">Kontrol Paneli</div>
+      <div class="top-actions">
+        <button class="btn ghost" id="menuBtn" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+        <button class="btn primary" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="btn-label" id="addLabel">Yeni İş</span></button>
+      </div>
+    </div>
+    <div class="content" id="view"><div class="loader"><div class="spin"></div>Yükleniyor…</div></div>
+  </div>
+</div>
+
+<div class="menupop" id="menuPop">
+  <button id="exportBtn">Verileri yedekle (kopyala)</button>
+  <button id="importBtn">Yedekten geri yükle</button>
+  <hr>
+  <button class="dng" id="resetBtn">Tüm verileri sıfırla</button>
+</div>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ STATE ============ */
+const DB={clients:[],projects:[],jobs:[],links:[],opps:[],invoices:[],subs:[],inbox:[],settings:{}};
+const COLLS=Object.keys(DB);
+const KEY=c=>"atolye:"+c;
+const state={route:"dashboard",period:"week"};
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2));
+const esc=s=>(s==null?"":String(s)).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"₺"+Number(n||0).toLocaleString("tr-TR");
+const moneyShort=n=>{n=Number(n||0);return n>=1000?"₺"+(n/1000).toLocaleString("tr-TR",{maximumFractionDigits:1})+"K":"₺"+n.toLocaleString("tr-TR");};
+const MONTHS=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const today=()=>new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+const parseD=s=>{if(!s)return null;const p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);};
+const fmtD=s=>{const d=parseD(s);return d?`${d.getDate()} ${MONTHS[d.getMonth()]}`:"";};
+const CAL='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>';
+const DAYS_TR=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+const MONTHS_FULL=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+function fullDateTR(){const d=new Date();return `${DAYS_TR[d.getDay()]}, ${d.getDate()} ${MONTHS_FULL[d.getMonth()]} ${d.getFullYear()}`;}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2000);}
+
+const clientName=id=>{const c=DB.clients.find(x=>x.id===id);return c?c.name:"";};
+const projectName=id=>{const p=DB.projects.find(x=>x.id===id);return p?p.name:"";};
+const projColor=id=>{const p=DB.projects.find(x=>x.id===id);return p?p.color:"var(--grey)";};
+
+const JOB_STATUS={lead:{l:"Teklif",c:"var(--amber)",w:"var(--amber-wash)"},progress:{l:"Devam ediyor",c:"var(--blue)",w:"var(--blue-wash)"},review:{l:"Revizyon",c:"var(--purple)",w:"var(--purple-wash)"},done:{l:"Tamamlandı",c:"var(--green)",w:"var(--green-wash)"},cancel:{l:"İptal",c:"var(--grey)",w:"var(--grey-wash)"}};
+const ACTIVE=["lead","progress","review"];
+const JOB_TYPE={grafik:"Grafik Tasarım",web:"Web Tasarım",sosyal:"Sosyal Medya",diger:"Diğer"};
+const PROJ_STATUS={planlama:{l:"Planlama",c:"var(--amber)",w:"var(--amber-wash)"},aktif:{l:"Aktif",c:"var(--green)",w:"var(--green-wash)"},duraklatildi:{l:"Duraklatıldı",c:"var(--grey)",w:"var(--grey-wash)"},tamam:{l:"Tamamlandı",c:"var(--blue)",w:"var(--blue-wash)"}};
+const OPP_STATUS={idea:{l:"Fikir",c:"var(--purple)",w:"var(--purple-wash)"},follow:{l:"Takipte",c:"var(--blue)",w:"var(--blue-wash)"},reviewed:{l:"Değerlendirildi",c:"var(--green)",w:"var(--green-wash)"}};
+const INV_STATUS={taslak:{l:"Taslak",c:"var(--grey)",w:"var(--grey-wash)"},gonderildi:{l:"Gönderildi",c:"var(--blue)",w:"var(--blue-wash)"},odendi:{l:"Ödendi",c:"var(--green)",w:"var(--green-wash)"},gecikti:{l:"Gecikti",c:"var(--red)",w:"var(--red-wash)"}};
+const CYCLE={aylik:"Aylık",yillik:"Yıllık"};
+const SUB_CAT={yazilim:"Yazılım",hosting:"Hosting / Alan adı",stok:"Stok / Font",diger:"Diğer"};
+const PROJ_COLORS=["var(--accent)","var(--blue)","var(--green)","var(--purple)","var(--amber)","var(--red)"];
+
+/* ============ ICONS ============ */
+const I={
+  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  active:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>',
+  done:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  projects:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
+  clients:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/><path d="M18 20a6 6 0 0 0-3-5.2"/></svg>',
+  opps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.2 1 2.5h6c0-1.3.3-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg>',
+  links:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M10.5 6.5l1-1a4 4 0 0 1 6 6l-1 1"/><path d="M13.5 17.5l-1 1a4 4 0 0 1-6-6l1-1"/></svg>',
+  earnings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 7-8"/><path d="M16 4h4v4"/></svg>',
+  invoices:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  subs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>',
+  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="13" y="7" width="3" height="10" rx="1"/></svg>',
+  cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.2 1 2.5h6c0-1.3.3-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7a2 2 0 0 1 2-2h12a1 1 0 0 1 1 1v2"/><rect x="3" y="7" width="18" height="12" rx="2.5"/><circle cx="16" cy="13" r="1.4"/></svg>',
+  edit:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  del:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6"/></svg>',
+  ext:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+};
+
+/* ============ NAV ============ */
+const NAV=[
+  {group:"Çalışma",items:[
+    {id:"dashboard",label:"Kontrol Paneli"},
+    {id:"active",label:"Devam Eden İşler"},
+    {id:"done",label:"Tamamlanan İşler"},
+    {id:"projects",label:"Projeler"},
+    {id:"clients",label:"Müşteriler"},
+    {id:"opps",label:"Fırsatlar"},
+    {id:"links",label:"Faydalı Linkler"},
+  ]},
+  {group:"Finans",items:[
+    {id:"earnings",label:"Kazançlar"},
+    {id:"invoices",label:"Faturalar"},
+    {id:"subs",label:"Ödemeler & Abonelikler"},
+    {id:"reports",label:"Raporlar"},
+  ]},
+];
+const ADD_FOR={dashboard:"job",active:"job",done:"job",projects:"project",clients:"client",opps:"opp",links:"link",invoices:"invoice",subs:"sub"};
+const ADD_LABEL={job:"Yeni İş",project:"Yeni Proje",client:"Yeni Müşteri",opp:"Yeni Fırsat",link:"Yeni Link",invoice:"Yeni Fatura",sub:"Yeni Abonelik"};
+
+function badgeFor(id){
+  if(id==="active")return DB.jobs.filter(j=>ACTIVE.includes(j.status)).length;
+  if(id==="done")return DB.jobs.filter(j=>j.status==="done").length;
+  if(id==="projects")return DB.projects.length;
+  if(id==="clients")return DB.clients.length;
+  if(id==="opps")return DB.opps.filter(o=>o.status!=="reviewed").length;
+  if(id==="links")return DB.links.length;
+  if(id==="invoices")return DB.invoices.filter(i=>i.status==="gonderildi"||i.status==="gecikti").length;
+  if(id==="subs")return DB.subs.length;
+  return 0;
+}
+function renderNav(){
+  $("#navList").innerHTML=NAV.map(g=>`<div class="nav-group">${g.group}</div>`+g.items.map(it=>{
+    const b=badgeFor(it.id);
+    return `<button class="navitem ${state.route===it.id?"on":""}" data-route="${it.id}">${I[it.id]}<span>${it.label}</span>${b?`<span class="badge">${b}</span>`:""}</button>`;
+  }).join("")).join("");
+  $("#navList").querySelectorAll(".navitem").forEach(b=>b.onclick=()=>go(b.dataset.route));
+}
+
+/* ============ STORAGE (cihazda - localStorage) ============ */
+function loadColl(c){try{const v=localStorage.getItem(KEY(c));if(v)return JSON.parse(v);}catch(e){}return c==="settings"?null:[];}
+function saveColl(c){try{localStorage.setItem(KEY(c),JSON.stringify(DB[c]));}catch(e){toast("Kaydedilemedi — tarayıcıda açın");console.error(e);}}
+
+/* ============ ROUTER ============ */
+function go(route){
+  state.route=route;
+  $("#app").classList.remove("nav-open");
+  const titleMap={dashboard:"Kontrol Paneli",active:"Devam Eden İşler",done:"Tamamlanan İşler",projects:"Projeler",clients:"Müşteriler",opps:"Fırsatlar",links:"Faydalı Linkler",earnings:"Kazançlar",invoices:"Faturalar",subs:"Ödemeler & Abonelikler",reports:"Raporlar"};
+  $("#pageTitle").textContent=titleMap[route];
+  const addType=ADD_FOR[route];
+  $("#addBtn").style.display=addType?"inline-flex":"none";
+  if(addType)$("#addLabel").textContent=ADD_LABEL[addType];
+  renderNav();
+  renderView();
+  $("#view").scrollTop=0;window.scrollTo(0,0);
+}
+
+function renderView(){
+  const v=$("#view");
+  const R={dashboard:viewDashboard,active:()=>viewJobs("active"),done:()=>viewJobs("done"),projects:viewProjects,clients:viewClients,opps:viewOpps,links:viewLinks,earnings:viewEarnings,invoices:viewInvoices,subs:viewSubs,reports:viewReports};
+  v.innerHTML=R[state.route]();
+  wireView();
+}
+function wireView(){
+  const v=$("#view");
+  v.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openForm(b.dataset.edit,b.dataset.id));
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delItem(b.dataset.del,b.dataset.id));
+  v.querySelectorAll("[data-period]").forEach(b=>b.onclick=()=>{state.period=b.dataset.period;renderView();});
+  v.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
+  v.querySelectorAll("[data-inbox-toggle]").forEach(b=>b.onclick=()=>toggleInbox(b.dataset.inboxToggle));
+  v.querySelectorAll("[data-inbox-del]").forEach(b=>b.onclick=()=>delInbox(b.dataset.inboxDel));
+  const ia=v.querySelector("#inboxInput");if(ia){const add=()=>addInbox(ia.value);v.querySelector("#inboxAdd").onclick=add;ia.onkeydown=e=>{if(e.key==="Enter")add();};}
+}
+
+/* ============ VIEW: DASHBOARD ============ */
+function pill(map,key){const s=map[key]||{l:key,c:"var(--grey)"};return `<span class="pill"><i style="background:${s.c}"></i>${s.l}</span>`;}
+
+function periodJobs(){
+  const t=today();const end=new Date(t);
+  if(state.period==="day")end.setDate(t.getDate()+1);
+  else if(state.period==="week")end.setDate(t.getDate()+7);
+  else end.setMonth(t.getMonth()+1);
+  return DB.jobs.filter(j=>ACTIVE.includes(j.status)&&j.due).map(j=>({j,d:parseD(j.due)}))
+    .filter(o=>o.d&&o.d>=t&&o.d<end).sort((a,b)=>a.d-b.d);
+}
+function monthEarnings(){const t=new Date();return DB.invoices.filter(i=>i.status==="odendi"&&i.date).filter(i=>{const d=parseD(i.date);return d&&d.getMonth()===t.getMonth()&&d.getFullYear()===t.getFullYear();}).reduce((s,i)=>s+Number(i.amount||0),0);}
+function pending(){return DB.invoices.filter(i=>i.status==="gonderildi"||i.status==="gecikti").reduce((s,i)=>s+Number(i.amount||0),0);}
+
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const f=v/p;let nf;if(f<=1)nf=1;else if(f<=2)nf=2;else if(f<=2.5)nf=2.5;else if(f<=5)nf=5;else nf=10;return nf*p;}
+function clip(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+"…":s;}
+let GID=0;
+
+function svgBars(data,fmt){
+  const W=640,H=250,mL=54,mR=14,mT=18,mB=44;
+  const pw=W-mL-mR,ph=H-mT-mB;
+  const max=niceMax(Math.max(1,...data.map(d=>d.value)));
+  const n=Math.max(1,data.length),slot=pw/n,bw=Math.min(44,slot*0.5);
+  let grid="",bars="";
+  for(let t=0;t<=4;t++){const val=max*t/4,y=mT+ph-ph*t/4;grid+=`<line x1="${mL}" y1="${y.toFixed(1)}" x2="${W-mR}" y2="${y.toFixed(1)}" stroke="var(--line${t===0?'-2':''})" stroke-width="1"/><text x="${mL-12}" y="${(y+4).toFixed(1)}" text-anchor="end" class="ax">${fmt?fmt(val):Math.round(val)}</text>`;}
+  data.forEach((d,i)=>{const x=mL+slot*i+(slot-bw)/2,h=ph*d.value/max,y=mT+ph-h;
+    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,2).toFixed(1)}" rx="6" fill="${d.color||'var(--bar)'}"/>`;
+    bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" class="bv">${fmt?fmt(d.value):d.value}</text>`;
+    bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-mB+20}" text-anchor="middle" class="bl">${esc(clip(d.label,13))}</text>`;});
+  return `<svg class="svgchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${grid}${bars}</svg>`;
+}
+
+function svgArea(series,fmt){
+  const W=640,H=240,mL=58,mR=16,mT=18,mB=38;
+  const pw=W-mL-mR,ph=H-mT-mB;
+  const max=niceMax(Math.max(1,...series.map(d=>d.value)));
+  const n=series.length,gid="ag"+(++GID);
+  const X=i=>mL+(n>1?pw*i/(n-1):pw/2),Y=v=>mT+ph-ph*v/max;
+  let grid="";
+  for(let t=0;t<=4;t++){const val=max*t/4,y=mT+ph-ph*t/4;grid+=`<line x1="${mL}" y1="${y.toFixed(1)}" x2="${W-mR}" y2="${y.toFixed(1)}" stroke="var(--line${t===0?'-2':''})" stroke-width="1"/><text x="${mL-12}" y="${(y+4).toFixed(1)}" text-anchor="end" class="ax">${fmt?fmt(val):Math.round(val)}</text>`;}
+  const pts=series.map((d,i)=>[X(i),Y(d.value)]);
+  const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  const area=`M${pts[0][0].toFixed(1)} ${(mT+ph).toFixed(1)} `+pts.map(p=>"L"+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ")+` L${pts[n-1][0].toFixed(1)} ${(mT+ph).toFixed(1)} Z`;
+  let dots="",labels="";
+  series.forEach((d,i)=>{const last=i===n-1;dots+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(d.value).toFixed(1)}" r="${last?4.5:3.2}" fill="${last?'var(--accent)':'#fff'}" stroke="var(--accent)" stroke-width="2"/>`;labels+=`<text x="${X(i).toFixed(1)}" y="${H-mB+22}" text-anchor="middle" class="bl">${esc(d.label)}</text>`;});
+  return `<svg class="svgchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#${gid})"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+}
+function cssBars(d,f){return svgBars(d,f);}
+
+function viewDashboard(){
+  const name=DB.settings.name||"Tasarımcı";
+  const activeCount=DB.jobs.filter(j=>ACTIVE.includes(j.status)).length;
+  const openOpps=DB.opps.filter(o=>o.status!=="reviewed").length;
+  const kpis=[
+    {ic:I.active,l:"Aktif İşler",v:activeCount},
+    {ic:I.cash,l:"Bu Ay Kazanç",v:money(monthEarnings())},
+    {ic:I.clock,l:"Bekleyen Tahsilat",v:money(pending())},
+    {ic:I.bulb,l:"Açık Fırsat",v:openOpps},
+  ];
+  // workload by project (active jobs count)
+  const wl=DB.projects.map(p=>({label:p.name,value:DB.jobs.filter(j=>j.projectId===p.id&&ACTIVE.includes(j.status)).length})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value).slice(0,6);
+  const up=periodJobs();
+  const perLbl={day:"Bugün",week:"Bu hafta",month:"Bu ay"}[state.period];
+
+  return `
+  <div class="kpi-grid">${kpis.map(k=>`<div class="kpi"><div class="kpi-top"><span class="lbl">${k.l}</span><span class="kpi-ic">${k.ic}</span></div><div class="val">${k.v}</div></div>`).join("")}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+    <div class="seg-tabs">${["day","week","month"].map(p=>`<button data-period="${p}" class="${state.period===p?"on":""}">${{day:"Gün",week:"Hafta",month:"Ay"}[p]}</button>`).join("")}</div>
+  </div>
+  <div class="dash">
+    <div class="dash-col">
+      <div class="welcome">
+        <div class="eyebrow">${fullDateTR()}</div>
+        <h2>Merhaba, ${esc(name)}</h2>
+        <p>Atölyende ${activeCount} aktif iş, ${up.length} yaklaşan teslim ve ${openOpps} açık fırsat var.</p>
+      </div>
+      <div class="card card-pad">
+        <div class="card-h"><div><h3>Projelere göre iş yoğunluğu</h3><div class="sub">Aktif iş sayısı</div></div><button class="link-more" data-goto="projects">Tümü →</button></div>
+        ${wl.length?cssBars(wl):`<div class="empty" style="padding:30px"><p>Aktif iş bulunan proje yok.</p></div>`}
+      </div>
+      <div class="card card-pad">
+        <div class="card-h"><div><h3>Yaklaşan işler</h3><div class="sub">${perLbl} teslim edilecekler</div></div><button class="link-more" data-goto="active">Tümü →</button></div>
+        ${up.length?up.map(({j,d})=>`<div class="row-item"><div class="row-date"><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()]}</span></div><div class="row-main"><b>${esc(j.title)}</b><span>${esc(clientName(j.clientId)||"—")}${j.projectId?" · "+esc(projectName(j.projectId)):""}</span></div>${pill(JOB_STATUS,j.status)}</div>`).join(""):`<div class="empty" style="padding:34px"><p>${perLbl} teslim edilecek iş yok.</p></div>`}
+      </div>
+    </div>
+    <div class="dash-col">
+      <div class="card card-pad">
+        <div class="card-h"><h3>Gelen kutusu</h3><div class="sub">${DB.inbox.filter(i=>!i.done).length} açık</div></div>
+        <div class="inbox-add"><input id="inboxInput" placeholder="Hızlı not / hatırlatma ekle…"><button id="inboxAdd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        ${DB.inbox.length?DB.inbox.slice().sort((a,b)=>a.done-b.done).map(i=>`<div class="inbox-item ${i.done?"done":""}"><button class="chk ${i.done?"on":""}" data-inbox-toggle="${i.id}">${i.done?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>':""}</button><div class="txt">${esc(i.text)}</div><button class="x iconbtn" data-inbox-del="${i.id}">${I.del}</button></div>`).join(""):`<div class="empty" style="padding:24px"><p>Aklındaki işleri buraya yaz.</p></div>`}
+      </div>
+      <div class="card card-pad">
+        <div class="card-h"><h3>Bu ay özet</h3></div>
+        <div class="row-item"><div class="row-main"><b>Tahsil edilen</b><span>Ödenen faturalar</span></div><b>${money(monthEarnings())}</b></div>
+        <div class="row-item"><div class="row-main"><b>Bekleyen tahsilat</b><span>Gönderildi + gecikti</span></div><b>${money(pending())}</b></div>
+        <div class="row-item"><div class="row-main"><b>Aylık abonelik gideri</b><span>Düzenli ödemeler</span></div><b>${money(monthlySubCost())}</b></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============ VIEW: JOBS ============ */
+function jobCard(j){
+  const s=JOB_STATUS[j.status]||JOB_STATUS.lead;
+  return `<div class="ecard"><div class="strip" style="background:${s.c}"></div><div class="ecard-pad">
+    <div class="ecard-top"><div style="min-width:0"><div class="meta" style="color:var(--ink-soft);font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase">${esc(JOB_TYPE[j.type]||"İş")}</div><h4>${esc(j.title)}</h4><div class="meta">${esc(clientName(j.clientId)||"Müşteri yok")}${j.projectId?" · "+esc(projectName(j.projectId)):""}</div></div>${j.amount?`<div class="money">${money(j.amount)}</div>`:""}</div>
+    ${j.notes?`<div class="note">${esc(j.notes)}</div>`:""}
+    <div class="foot">${pill(JOB_STATUS,j.status)}${j.due?`<span class="meta" style="display:inline-flex;align-items:center;gap:5px">${CAL}${fmtD(j.due)}</span>`:""}<div class="acts"><button class="iconbtn" data-edit="job" data-id="${j.id}">${I.edit}</button><button class="iconbtn dng" data-del="job" data-id="${j.id}">${I.del}</button></div></div>
+  </div></div>`;
+}
+function viewJobs(mode){
+  let items=DB.jobs.filter(j=>mode==="done"?j.status==="done":ACTIVE.includes(j.status)||j.status==="cancel");
+  if(mode==="active")items=DB.jobs.filter(j=>ACTIVE.includes(j.status));
+  items.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if(!items.length)return empty(I.active,mode==="done"?"Tamamlanan iş yok":"Devam eden iş yok","Sağ üstteki Yeni İş ile ekleyin. Müşteri, proje, fiyat ve detay not tutabilirsiniz.");
+  return `<div class="grid">${items.map(jobCard).join("")}</div>`;
+}
+
+/* ============ VIEW: PROJECTS ============ */
+function viewProjects(){
+  if(!DB.projects.length)return empty(I.projects,"Henüz proje yok","Projeler işlerinizi gruplar. Bir proje açın ve işleri ona bağlayın.");
+  return `<div class="grid">${DB.projects.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(p=>{
+    const jobs=DB.jobs.filter(j=>j.projectId===p.id);
+    const total=jobs.reduce((s,j)=>s+Number(j.amount||0),0);
+    const open=jobs.filter(j=>ACTIVE.includes(j.status)).length;
+    const s=PROJ_STATUS[p.status]||PROJ_STATUS.aktif;
+    return `<div class="ecard"><div class="strip" style="background:${p.color}"></div><div class="ecard-pad">
+      <div class="ecard-top"><div style="min-width:0"><h4>${esc(p.name)}</h4><div class="meta">${esc(clientName(p.clientId)||"Müşteri yok")}</div></div><div class="money">${money(total)}</div></div>
+      ${p.note?`<div class="note">${esc(p.note)}</div>`:""}
+      <div class="foot">${pill(PROJ_STATUS,p.status)}<span class="meta">${jobs.length} iş · ${open} aktif</span><div class="acts"><button class="iconbtn" data-edit="project" data-id="${p.id}">${I.edit}</button><button class="iconbtn dng" data-del="project" data-id="${p.id}">${I.del}</button></div></div>
+    </div></div>`;
+  }).join("")}</div>`;
+}
+
+/* ============ VIEW: CLIENTS ============ */
+function viewClients(){
+  if(!DB.clients.length)return empty(I.clients,"Henüz müşteri yok","Müşterilerinizi ekleyin; işleri, projeleri ve faturaları onlara bağlayabilirsiniz.");
+  return `<div class="grid">${DB.clients.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(c=>{
+    const jobs=DB.jobs.filter(j=>j.clientId===c.id);
+    const paid=DB.invoices.filter(i=>i.clientId===c.id&&i.status==="odendi").reduce((s,i)=>s+Number(i.amount||0),0);
+    const init=(c.name||"?").trim().charAt(0).toUpperCase();
+    return `<div class="ecard"><div class="ecard-pad">
+      <div class="ecard-top"><div style="display:flex;gap:13px;min-width:0;align-items:center"><div class="avatar" style="border-radius:13px">${esc(init)}</div><div style="min-width:0"><h4>${esc(c.name)}</h4>${c.company?`<div class="meta">${esc(c.company)}</div>`:""}</div></div><div class="acts"><button class="iconbtn" data-edit="client" data-id="${c.id}">${I.edit}</button><button class="iconbtn dng" data-del="client" data-id="${c.id}">${I.del}</button></div></div>
+      ${(c.email||c.phone)?`<div class="note" style="font-size:13px">${c.email?esc(c.email):""}${c.email&&c.phone?" · ":""}${c.phone?esc(c.phone):""}</div>`:""}
+      ${c.note?`<div class="note">${esc(c.note)}</div>`:""}
+      <div class="foot"><span class="pill">${jobs.length} iş</span><span class="pill">${money(paid)} tahsil edildi</span></div>
+    </div></div>`;
+  }).join("")}</div>`;
+}
+
+/* ============ VIEW: OPPS ============ */
+function viewOpps(){
+  if(!DB.opps.length)return empty(I.opps,"Henüz fırsat yok","Aklınızdaki pazarlama fikirlerini, potansiyel müşterileri ve takip edilecekleri not edin.");
+  return `<div class="grid">${DB.opps.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(o=>{const s=OPP_STATUS[o.status]||OPP_STATUS.idea;return `<div class="ecard"><div class="strip" style="background:${s.c}"></div><div class="ecard-pad"><div class="ecard-top"><h4>${esc(o.title)}</h4><div class="acts"><button class="iconbtn" data-edit="opp" data-id="${o.id}">${I.edit}</button><button class="iconbtn dng" data-del="opp" data-id="${o.id}">${I.del}</button></div></div>${o.note?`<div class="note">${esc(o.note)}</div>`:""}<div class="foot">${pill(OPP_STATUS,o.status)}${o.date?`<span class="meta" style="display:inline-flex;align-items:center;gap:5px">${CAL}${fmtD(o.date)}</span>`:""}</div></div></div>`;}).join("")}</div>`;
+}
+
+/* ============ VIEW: LINKS ============ */
+function viewLinks(){
+  if(!DB.links.length)return empty(I.links,"Henüz link yok","Referans, ilham, araç ve font kaynaklarınızı etiketleyip saklayın.");
+  return `<div class="grid">${DB.links.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(l=>{let href=l.url||"";if(href&&!/^https?:\/\//i.test(href))href="https://"+href;return `<div class="ecard"><div class="strip" style="background:var(--accent)"></div><div class="ecard-pad"><div class="ecard-top"><div style="min-width:0">${l.tag?`<div class="meta" style="color:var(--ink-soft);font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase">${esc(l.tag)}</div>`:""}<h4>${esc(l.title)}</h4></div><div class="acts"><button class="iconbtn" data-edit="link" data-id="${l.id}">${I.edit}</button><button class="iconbtn dng" data-del="link" data-id="${l.id}">${I.del}</button></div></div>${l.note?`<div class="note">${esc(l.note)}</div>`:""}${href?`<div class="foot"><a class="linkchip" href="${esc(href)}" target="_blank" rel="noopener">${I.ext}${esc(l.url)}</a></div>`:""}</div></div>`;}).join("")}</div>`;
+}
+
+/* ============ VIEW: INVOICES ============ */
+function viewInvoices(){
+  if(!DB.invoices.length)return empty(I.invoices,"Henüz fatura yok","Faturalarınızı buradan oluşturun ve durumlarını takip edin. Ödenenler kazançlara işler.");
+  const items=DB.invoices.slice().sort((a,b)=>(parseD(b.date)||0)-(parseD(a.date)||0));
+  const total=items.reduce((s,i)=>s+Number(i.amount||0),0);
+  const paid=items.filter(i=>i.status==="odendi").reduce((s,i)=>s+Number(i.amount||0),0);
+  return `<div class="sumrow">
+    <div class="sumcard"><div class="l">Toplam fatura</div><div class="v">${money(total)}</div></div>
+    <div class="sumcard"><div class="l">Tahsil edilen</div><div class="v">${money(paid)}</div></div>
+    <div class="sumcard"><div class="l">Bekleyen</div><div class="v">${money(total-paid)}</div></div>
+  </div>
+  <div class="tcard"><div class="trow head"><div>Fatura</div><div class="hide-sm">Müşteri</div><div class="hide-sm">Tarih</div><div>Tutar</div><div></div></div>
+  ${items.map(inv=>`<div class="trow"><div><b>${esc(inv.no||"—")}</b><div class="c-mut" style="margin-top:3px">${pill(INV_STATUS,inv.status)}</div></div><div class="c-mut hide-sm">${esc(clientName(inv.clientId)||"—")}</div><div class="c-mut hide-sm">${fmtD(inv.date)}</div><div><b>${money(inv.amount)}</b></div><div class="acts"><button class="iconbtn" data-edit="invoice" data-id="${inv.id}">${I.edit}</button><button class="iconbtn dng" data-del="invoice" data-id="${inv.id}">${I.del}</button></div></div>`).join("")}</div>`;
+}
+
+/* ============ VIEW: EARNINGS ============ */
+function monthSeries(){
+  const now=new Date();const arr=[];
+  for(let k=5;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);arr.push({y:d.getFullYear(),m:d.getMonth(),label:MONTHS[d.getMonth()],value:0});}
+  DB.invoices.filter(i=>i.status==="odendi"&&i.date).forEach(i=>{const d=parseD(i.date);const f=arr.find(a=>a.y===d.getFullYear()&&a.m===d.getMonth());if(f)f.value+=Number(i.amount||0);});
+  return arr;
+}
+function viewEarnings(){
+  const series=monthSeries();
+  const paidAll=DB.invoices.filter(i=>i.status==="odendi").reduce((s,i)=>s+Number(i.amount||0),0);
+  const paidList=DB.invoices.filter(i=>i.status==="odendi").sort((a,b)=>(parseD(b.date)||0)-(parseD(a.date)||0));
+  return `<div class="sumrow">
+    <div class="sumcard"><div class="l">Toplam tahsil edilen</div><div class="v">${money(paidAll)}</div></div>
+    <div class="sumcard"><div class="l">Bu ay</div><div class="v">${money(monthEarnings())}</div></div>
+    <div class="sumcard"><div class="l">Bekleyen tahsilat</div><div class="v">${money(pending())}</div></div>
+  </div>
+  <div class="card card-pad" style="margin-bottom:18px"><div class="card-h"><div><h3>Aylık kazanç</h3><div class="sub">Son 6 ay · ödenen faturalar</div></div></div>${svgArea(series,moneyShort)}</div>
+  <div class="card card-pad"><div class="card-h"><h3>Tahsil edilen ödemeler</h3><button class="link-more" data-goto="invoices">Faturalar →</button></div>
+  ${paidList.length?paidList.map(i=>`<div class="row-item"><div class="row-main"><b>${esc(clientName(i.clientId)||i.no||"Ödeme")}</b><span>${esc(i.no||"")} · ${fmtD(i.date)}</span></div><b>${money(i.amount)}</b></div>`).join(""):`<div class="empty" style="padding:30px"><p>Henüz ödenmiş fatura yok.</p></div>`}</div>`;
+}
+
+/* ============ VIEW: SUBS ============ */
+function monthlySubCost(){return DB.subs.reduce((s,x)=>s+(x.cycle==="yillik"?Number(x.amount||0)/12:Number(x.amount||0)),0);}
+function viewSubs(){
+  if(!DB.subs.length)return empty(I.subs,"Henüz abonelik yok","Adobe, hosting, font, stok gibi düzenli ödemelerinizi ekleyin; aylık/yıllık toplamı görün.");
+  const monthly=monthlySubCost();
+  return `<div class="sumrow">
+    <div class="sumcard"><div class="l">Aylık toplam</div><div class="v">${money(Math.round(monthly))}</div></div>
+    <div class="sumcard"><div class="l">Yıllık toplam</div><div class="v">${money(Math.round(monthly*12))}</div></div>
+    <div class="sumcard"><div class="l">Abonelik sayısı</div><div class="v">${DB.subs.length}</div></div>
+  </div>
+  <div class="grid">${DB.subs.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(x=>`<div class="ecard"><div class="strip" style="background:var(--red)"></div><div class="ecard-pad"><div class="ecard-top"><div style="min-width:0"><div class="meta" style="color:var(--ink-soft);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase">${esc(SUB_CAT[x.category]||"")}</div><h4>${esc(x.name)}</h4></div><div style="text-align:right"><div class="money">${money(x.amount)}</div><div class="meta">/ ${CYCLE[x.cycle]||"Aylık"}</div></div></div><div class="foot">${x.nextDate?`<span class="pill"><i style="background:var(--ink-soft)"></i>Yenileme ${fmtD(x.nextDate)}</span>`:""}<div class="acts"><button class="iconbtn" data-edit="sub" data-id="${x.id}">${I.edit}</button><button class="iconbtn dng" data-del="sub" data-id="${x.id}">${I.del}</button></div></div></div></div>`).join("")}</div>`;
+}
+
+/* ============ VIEW: REPORTS ============ */
+function viewReports(){
+  const series=monthSeries();
+  const statusCounts=Object.entries(JOB_STATUS).map(([k,v])=>({k,label:v.l,color:v.c,n:DB.jobs.filter(j=>j.status===k).length}));
+  const totalJobs=DB.jobs.length||1;
+  const byClient={};DB.invoices.filter(i=>i.status==="odendi").forEach(i=>{byClient[i.clientId]=(byClient[i.clientId]||0)+Number(i.amount||0);});
+  const top=Object.entries(byClient).map(([id,v])=>({name:clientName(id)||"—",v})).sort((a,b)=>b.v-a.v).slice(0,5);
+  const maxC=Math.max(1,...top.map(t=>t.v));
+  const paidAll=DB.invoices.filter(i=>i.status==="odendi").reduce((s,i)=>s+Number(i.amount||0),0);
+  return `<div class="sumrow">
+    <div class="sumcard"><div class="l">Toplam kazanç</div><div class="v">${money(paidAll)}</div></div>
+    <div class="sumcard"><div class="l">Toplam iş</div><div class="v">${DB.jobs.length}</div></div>
+    <div class="sumcard"><div class="l">Müşteri</div><div class="v">${DB.clients.length}</div></div>
+    <div class="sumcard"><div class="l">Aylık gider</div><div class="v">${money(Math.round(monthlySubCost()))}</div></div>
+  </div>
+  <div class="dash" style="grid-template-columns:1fr 1fr">
+    <div class="card card-pad"><div class="card-h"><h3>Aylık kazanç trendi</h3></div>${svgArea(series,moneyShort)}</div>
+    <div class="card card-pad"><div class="card-h"><h3>İş durumu dağılımı</h3></div>
+      ${statusCounts.map(s=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;margin-bottom:6px"><span>${s.label}</span><span class="c-mut">${s.n}</span></div><div style="height:9px;background:var(--surface-2);border-radius:6px;overflow:hidden"><div style="height:100%;width:${s.n/totalJobs*100}%;background:${s.color};border-radius:6px"></div></div></div>`).join("")}
+    </div>
+  </div>
+  <div class="card card-pad" style="margin-top:18px"><div class="card-h"><h3>En çok kazandıran müşteriler</h3></div>
+  ${top.length?top.map(t=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;margin-bottom:6px"><span>${esc(t.name)}</span><span>${money(t.v)}</span></div><div style="height:11px;background:var(--surface-2);border-radius:7px;overflow:hidden"><div style="height:100%;width:${t.v/maxC*100}%;background:var(--accent);border-radius:7px"></div></div></div>`).join(""):`<div class="empty" style="padding:24px"><p>Ödenmiş fatura oldukça burada müşteri kırılımı görünecek.</p></div>`}</div>`;
+}
+
+function empty(ic,title,text){return `<div class="empty"><div class="ic">${ic}</div><h3>${title}</h3><p>${text}</p></div>`;}
+
+/* ============ INBOX ============ */
+async function addInbox(text){text=(text||"").trim();if(!text)return;DB.inbox.unshift({id:uid(),text,done:false,createdAt:Date.now()});await saveColl("inbox");renderView();}
+async function toggleInbox(id){const i=DB.inbox.find(x=>x.id===id);if(i){i.done=!i.done;await saveColl("inbox");renderView();}}
+async function delInbox(id){DB.inbox=DB.inbox.filter(x=>x.id!==id);await saveColl("inbox");renderView();}
+
+/* ============ FORMS ============ */
+const FORMS={
+  job:{coll:"jobs",title:"İş",fields:[
+    {k:"title",label:"İş başlığı",type:"text",req:1,ph:"ör. Logo + kurumsal kimlik"},
+    {k:"clientId",label:"Müşteri",type:"select",src:"clients"},
+    {k:"projectId",label:"Proje",type:"select",src:"projects"},
+    {k:"type",label:"İş türü",type:"seg",opts:JOB_TYPE,def:"grafik"},
+    {k:"status",label:"Durum",type:"seg",opts:JOB_STATUS,def:"lead"},
+    {row:[{k:"amount",label:"Tutar (₺)",type:"number",ph:"0"},{k:"due",label:"Teslim tarihi",type:"date"}]},
+    {k:"notes",label:"Detay notlar",type:"textarea",ph:"Brief, renk/yazı tercihleri, teslim & ödeme koşulları…"},
+  ]},
+  project:{coll:"projects",title:"Proje",fields:[
+    {k:"name",label:"Proje adı",type:"text",req:1,ph:"ör. Kafe Mola Marka Kimliği"},
+    {k:"clientId",label:"Müşteri",type:"select",src:"clients"},
+    {k:"status",label:"Durum",type:"seg",opts:PROJ_STATUS,def:"aktif"},
+    {k:"color",label:"Renk",type:"color"},
+    {k:"note",label:"Not",type:"textarea",ph:"Proje kapsamı, hedefler…"},
+  ]},
+  client:{coll:"clients",title:"Müşteri",fields:[
+    {k:"name",label:"İsim",type:"text",req:1,ph:"ör. Ahmet Demir"},
+    {k:"company",label:"Firma",type:"text",ph:"ör. Kafe Mola"},
+    {row:[{k:"email",label:"E-posta",type:"text",ph:"ad@firma.com"},{k:"phone",label:"Telefon",type:"text",ph:"05xx…"}]},
+    {k:"note",label:"Not",type:"textarea",ph:"Tercihler, geçmiş işler…"},
+  ]},
+  opp:{coll:"opps",title:"Fırsat",fields:[
+    {k:"title",label:"Başlık",type:"text",req:1,ph:"ör. Yerel kafelere kampanya paketi"},
+    {k:"status",label:"Durum",type:"seg",opts:OPP_STATUS,def:"idea"},
+    {k:"date",label:"Tarih",type:"date"},
+    {k:"note",label:"Not",type:"textarea",ph:"Fırsat ne, kim, neden, sonraki adım…"},
+  ]},
+  link:{coll:"links",title:"Link",fields:[
+    {k:"title",label:"Başlık",type:"text",req:1,ph:"ör. Ücretsiz mockup arşivi"},
+    {k:"url",label:"URL",type:"text",ph:"https://…"},
+    {k:"tag",label:"Etiket",type:"text",ph:"ör. İlham, Araç, Font, Stok"},
+    {k:"note",label:"Not",type:"textarea",ph:"Bu link neden faydalı…"},
+  ]},
+  invoice:{coll:"invoices",title:"Fatura",fields:[
+    {k:"no",label:"Fatura no",type:"text",ph:"ör. 2026-001"},
+    {k:"clientId",label:"Müşteri",type:"select",src:"clients"},
+    {k:"amount",label:"Tutar (₺)",type:"number",req:1,ph:"0"},
+    {k:"status",label:"Durum",type:"seg",opts:INV_STATUS,def:"gonderildi"},
+    {row:[{k:"date",label:"Düzenlenme",type:"date"},{k:"due",label:"Vade",type:"date"}]},
+  ]},
+  sub:{coll:"subs",title:"Abonelik",fields:[
+    {k:"name",label:"Hizmet adı",type:"text",req:1,ph:"ör. Adobe Creative Cloud"},
+    {k:"category",label:"Kategori",type:"seg",opts:SUB_CAT,def:"yazilim"},
+    {row:[{k:"amount",label:"Tutar (₺)",type:"number",ph:"0"},{k:"cycle",label:"Periyot",type:"seg",opts:CYCLE,def:"aylik"}]},
+    {k:"nextDate",label:"Sonraki yenileme",type:"date"},
+  ]},
+};
+
+function fieldHTML(f,data){
+  const v=data[f.k]!=null?data[f.k]:(f.def||"");
+  if(f.type==="textarea")return `<textarea id="ff-${f.k}" placeholder="${f.ph||""}">${esc(v)}</textarea>`;
+  if(f.type==="number")return `<input id="ff-${f.k}" type="number" inputmode="numeric" min="0" value="${v===""?"":esc(v)}" placeholder="${f.ph||""}">`;
+  if(f.type==="date")return `<input id="ff-${f.k}" type="date" value="${esc(v)}">`;
+  if(f.type==="color"){const cur=v||PROJ_COLORS[0];return `<div class="seg" data-seg="${f.k}">`+PROJ_COLORS.map(c=>`<button type="button" data-val="${c}" class="${cur===c?"on":""}" style="flex:0 0 auto;width:42px;height:42px;background:${c};border-color:${cur===c?"var(--ink)":"transparent"}"></button>`).join("")+`</div>`;}
+  if(f.type==="select"){const list=DB[f.src]||[];const lblKey=f.src==="clients"?"name":"name";return `<select id="ff-${f.k}"><option value="">—</option>`+list.map(o=>`<option value="${o.id}" ${v===o.id?"selected":""}>${esc(o[lblKey])}</option>`).join("")+`</select>`;}
+  if(f.type==="seg")return `<div class="seg" data-seg="${f.k}">`+Object.entries(f.opts).map(([k,o])=>{const lbl=o.l||o;const dot=o.c?`<span class="dot" style="background:${o.c}"></span>`:"";return `<button type="button" data-val="${k}" class="${v===k?"on":""}">${dot}${lbl}</button>`;}).join("")+`</div>`;
+  return `<input id="ff-${f.k}" type="text" value="${esc(v)}" placeholder="${f.ph||""}">`;
+}
+
+function openForm(type,id){
+  const cfg=FORMS[type];const coll=cfg.coll;
+  let data=id?DB[coll].find(x=>x.id===id):{};data=data?{...data}:{};
+  // default color for new project
+  if(type==="project"&&!id&&!data.color)data.color=PROJ_COLORS[DB.projects.length%PROJ_COLORS.length];
+  if(type==="invoice"&&!id&&!data.no)data.no=new Date().getFullYear()+"-"+String(DB.invoices.length+1).padStart(3,"0");
+  const editing=!!id;
+  let body=`<h2>${editing?cfg.title+"’i düzenle":"Yeni "+cfg.title}</h2>`;
+  cfg.fields.forEach(f=>{
+    if(f.row){body+=`<div class="field"><div class="frow">`+f.row.map(sf=>`<div><label>${sf.label}</label>${fieldHTML(sf,data)}</div>`).join("")+`</div></div>`;}
+    else body+=`<div class="field"><label>${f.label}</label>${fieldHTML(f,data)}</div>`;
+  });
+  body+=`<div class="sheet-acts"><button class="btn ghost" id="cancelF">Vazgeç</button><button class="btn primary" id="saveF">${editing?"Güncelle":"Kaydet"}</button></div>`;
+  $("#sheet").innerHTML=body;
+  // seg behaviour
+  $("#sheet").querySelectorAll("[data-seg]").forEach(seg=>seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{seg.querySelectorAll("button").forEach(x=>{x.classList.remove("on");if(seg.dataset.seg==="color")x.style.borderColor="transparent";});b.classList.add("on");if(seg.dataset.seg==="color")b.style.borderColor="var(--ink)";}));
+  $("#cancelF").onclick=closeSheet;
+  $("#saveF").onclick=()=>saveForm(type,id);
+  openSheet();
+  const first=$("#sheet").querySelector("input,textarea");if(first)setTimeout(()=>first.focus(),120);
+}
+
+function readField(f){
+  if(f.type==="seg"||f.type==="color"){const on=$("#sheet").querySelector(`[data-seg="${f.k}"] button.on`);return on?on.dataset.val:(f.def||"");}
+  const el=$("#ff-"+f.k);if(!el)return"";
+  let val=el.value;
+  if(f.type==="number")return val===""?0:Number(val);
+  return val.trim?val.trim():val;
+}
+async function saveForm(type,id){
+  const cfg=FORMS[type];const coll=cfg.coll;
+  const flat=[];cfg.fields.forEach(f=>f.row?f.row.forEach(s=>flat.push(s)):flat.push(f));
+  const rec=id?{...DB[coll].find(x=>x.id===id)}:{id:uid(),createdAt:Date.now()};
+  for(const f of flat){
+    const val=readField(f);
+    if(f.req&&(val===""||val==null)){toast(f.label+" gerekli");const el=$("#ff-"+f.k);if(el)el.focus();return;}
+    rec[f.k]=val;
+  }
+  if(id){const i=DB[coll].findIndex(x=>x.id===id);if(i>-1)DB[coll][i]=rec;}
+  else DB[coll].unshift(rec);
+  await saveColl(coll);
+  closeSheet();renderNav();renderView();
+  toast(id?"Güncellendi":"Kaydedildi");
+}
+async function delItem(type,id){
+  const coll=FORMS[type].coll;
+  if(!confirm("Bu kaydı silmek istediğinize emin misiniz?"))return;
+  DB[coll]=DB[coll].filter(x=>x.id!==id);
+  // cleanup references
+  if(type==="client"){DB.jobs.forEach(j=>{if(j.clientId===id)j.clientId="";});DB.projects.forEach(p=>{if(p.clientId===id)p.clientId="";});await saveColl("jobs");await saveColl("projects");}
+  if(type==="project"){DB.jobs.forEach(j=>{if(j.projectId===id)j.projectId="";});await saveColl("jobs");}
+  await saveColl(coll);renderNav();renderView();toast("Silindi");
+}
+
+/* profile edit */
+function openProfile(){
+  $("#sheet").innerHTML=`<h2>Profil</h2>
+    <div class="field"><label>İsminiz</label><input id="ff-name" type="text" value="${esc(DB.settings.name||"")}" placeholder="ör. Elif"></div>
+    <div class="field"><label>Stüdyo / etiket</label><input id="ff-studio" type="text" value="${esc(DB.settings.studio||"")}" placeholder="ör. Atölye Stüdyo"></div>
+    <div class="sheet-acts"><button class="btn ghost" id="cancelF">Vazgeç</button><button class="btn primary" id="saveF">Kaydet</button></div>`;
+  $("#cancelF").onclick=closeSheet;
+  $("#saveF").onclick=async()=>{DB.settings.name=($("#ff-name").value||"").trim()||"Tasarımcı";DB.settings.studio=($("#ff-studio").value||"").trim()||"Atölye Stüdyo";await saveColl("settings");applyProfile();closeSheet();renderView();toast("Kaydedildi");};
+  openSheet();
+}
+function applyProfile(){const n=DB.settings.name||"Tasarımcı";$("#profName").textContent=n;$("#profStudio").textContent=DB.settings.studio||"Atölye Stüdyo";$("#avatarText").textContent=n.trim().charAt(0).toUpperCase();}
+
+function openSheet(){$("#scrim").classList.add("open");document.body.style.overflow="hidden";}
+function closeSheet(){$("#scrim").classList.remove("open");document.body.style.overflow="";}
+$("#scrim").onclick=e=>{if(e.target===$("#scrim"))closeSheet();};
+
+/* ============ TOPBAR / NAV WIRING ============ */
+$("#addBtn").onclick=()=>{const t=ADD_FOR[state.route];if(t)openForm(t);};
+$("#burger").onclick=()=>$("#app").classList.toggle("nav-open");
+$("#scrimNav").onclick=()=>$("#app").classList.remove("nav-open");
+$("#profileBtn").onclick=openProfile;
+const mp=$("#menuPop");
+$("#menuBtn").onclick=e=>{e.stopPropagation();const r=$("#menuBtn").getBoundingClientRect();mp.style.top=(r.bottom+8)+"px";mp.style.right=(window.innerWidth-r.right)+"px";mp.classList.toggle("open");};
+document.addEventListener("click",()=>mp.classList.remove("open"));
+$("#exportBtn").onclick=async()=>{const dump=JSON.stringify({app:"atolye",v:1,exportedAt:new Date().toISOString(),...DB},null,2);try{await navigator.clipboard.writeText(dump);toast("Yedek panoya kopyalandı");}catch(_){prompt("Bu metni kopyalayıp saklayın:",dump);}};
+$("#importBtn").onclick=async()=>{const txt=prompt("Yedek metnini yapıştırın:");if(!txt)return;try{const d=JSON.parse(txt);COLLS.forEach(c=>{if(c==="settings"){if(d.settings)DB.settings=d.settings;}else if(Array.isArray(d[c]))DB[c]=d[c];});await Promise.all(COLLS.map(saveColl));applyProfile();renderNav();renderView();toast("Yedek geri yüklendi");}catch(_){toast("Geçersiz yedek");}};
+$("#resetBtn").onclick=async()=>{if(!confirm("TÜM veriler (işler, projeler, müşteriler, faturalar…) silinecek. Emin misiniz?"))return;COLLS.forEach(c=>{DB[c]=c==="settings"?{name:"Tasarımcı",studio:"Atölye Stüdyo",seeded:true}:[];});await Promise.all(COLLS.map(saveColl));applyProfile();renderNav();go("dashboard");toast("Sıfırlandı");};
+
+/* ============ SEED ============ */
+function seed(){
+  const cId=[uid(),uid(),uid(),uid()];
+  DB.clients=[
+    {id:cId[0],name:"Ahmet Demir",company:"Kafe Mola",email:"ahmet@kafemola.com",phone:"0532 000 00 00",note:"Sıcak tonları seviyor.",createdAt:Date.now()-9e6},
+    {id:cId[1],name:"TechNova Yazılım",company:"TechNova",email:"info@technova.io",phone:"",note:"Kurumsal, modern dil.",createdAt:Date.now()-8e6},
+    {id:cId[2],name:"Lila Moda",company:"Lila",email:"merhaba@lila.com",phone:"",note:"E-ticaret odaklı.",createdAt:Date.now()-7e6},
+    {id:cId[3],name:"Yıldız Mimarlık",company:"Yıldız",email:"",phone:"",note:"Minimal estetik.",createdAt:Date.now()-6e6},
+  ];
+  const pId=[uid(),uid(),uid()];
+  DB.projects=[
+    {id:pId[0],name:"Kafe Mola Marka Kimliği",clientId:cId[0],status:"aktif",color:PROJ_COLORS[0],note:"Logo, menü, sosyal medya şablonları.",createdAt:Date.now()-9e6},
+    {id:pId[1],name:"TechNova Web Sitesi",clientId:cId[1],status:"aktif",color:PROJ_COLORS[1],note:"Landing + 5 alt sayfa.",createdAt:Date.now()-8e6},
+    {id:pId[2],name:"Lila E-ticaret Görselleri",clientId:cId[2],status:"planlama",color:PROJ_COLORS[3],note:"Ürün görselleri ve kampanya bannerları.",createdAt:Date.now()-7e6},
+  ];
+  const soon=k=>{const d=new Date();d.setDate(d.getDate()+k);return d.toISOString().slice(0,10);};
+  const past=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.toISOString().slice(0,10);};
+  const thisMonth=k=>{const d=new Date();d.setDate(k);return d.toISOString().slice(0,10);};
+  DB.jobs=[
+    {id:uid(),title:"Logo tasarımı",clientId:cId[0],projectId:pId[0],type:"grafik",status:"done",amount:7500,due:past(20),notes:"3 konsept sunuldu, ikincisi seçildi.",createdAt:Date.now()-9e6},
+    {id:uid(),title:"Menü tasarımı",clientId:cId[0],projectId:pId[0],type:"grafik",status:"progress",amount:3500,due:soon(3),notes:"A4 + dijital QR menü. Yazı tipi: serif başlık.",createdAt:Date.now()-5e6},
+    {id:uid(),title:"Landing page tasarımı",clientId:cId[1],projectId:pId[1],type:"web",status:"progress",amount:15000,due:soon(6),notes:"Figma'da hero + 4 bölüm. Mobil öncelikli.",createdAt:Date.now()-4e6},
+    {id:uid(),title:"Sosyal medya şablonları",clientId:cId[0],projectId:pId[0],type:"sosyal",status:"lead",amount:2800,due:soon(12),notes:"10 post + 5 story şablonu teklifi.",createdAt:Date.now()-2e6},
+    {id:uid(),title:"Ürün görseli düzenleme",clientId:cId[2],projectId:pId[2],type:"grafik",status:"review",amount:4000,due:soon(2),notes:"30 ürün, beyaz fon + gölge.",createdAt:Date.now()-1e6},
+    {id:uid(),title:"Kurumsal kimlik kılavuzu",clientId:cId[3],projectId:"",type:"grafik",status:"done",amount:12000,due:past(40),notes:"Renk, tipografi, kullanım kuralları.",createdAt:Date.now()-12e6},
+  ];
+  DB.invoices=[
+    {id:uid(),no:"2026-001",clientId:cId[0],amount:7500,status:"odendi",date:thisMonth(4),due:thisMonth(14)},
+    {id:uid(),no:"2026-002",clientId:cId[3],amount:12000,status:"odendi",date:thisMonth(9),due:thisMonth(19)},
+    {id:uid(),no:"2026-003",clientId:cId[1],amount:7500,status:"gonderildi",date:thisMonth(12),due:soon(15)},
+    {id:uid(),no:"2025-014",clientId:cId[0],amount:5400,status:"odendi",date:past(48),due:past(33)},
+    {id:uid(),no:"2025-013",clientId:cId[2],amount:3200,status:"gecikti",date:past(70),due:past(40)},
+  ];
+  DB.subs=[
+    {id:uid(),name:"Adobe Creative Cloud",category:"yazilim",amount:1100,cycle:"aylik",nextDate:soon(8),createdAt:Date.now()-3e6},
+    {id:uid(),name:"Figma Professional",category:"yazilim",amount:540,cycle:"aylik",nextDate:soon(15),createdAt:Date.now()-3e6},
+    {id:uid(),name:"Natro Hosting",category:"hosting",amount:1800,cycle:"yillik",nextDate:soon(40),createdAt:Date.now()-3e6},
+    {id:uid(),name:"Envato Elements",category:"stok",amount:600,cycle:"aylik",nextDate:soon(5),createdAt:Date.now()-3e6},
+  ];
+  DB.links=[
+    {id:uid(),title:"Mockup arşivi (ücretsiz)",url:"mockups.design",tag:"Araç",note:"Sunum mockup'ları için.",createdAt:Date.now()-2e6},
+    {id:uid(),title:"Coolors palet üreticisi",url:"coolors.co",tag:"Renk",note:"Hızlı palet denemeleri.",createdAt:Date.now()-1.5e6},
+    {id:uid(),title:"Google Fonts",url:"fonts.google.com",tag:"Font",note:"Web için ücretsiz fontlar.",createdAt:Date.now()-1e6},
+  ];
+  DB.opps=[
+    {id:uid(),title:"Yerel kafelere kampanya paketi",status:"idea",date:"",note:"Logo+menü+sosyal medya sabit fiyat paketi. Mahalledeki 5 kafeye teklif.",createdAt:Date.now()-2e6},
+    {id:uid(),title:"TechNova aylık bakım anlaşması",status:"follow",date:"",note:"Site güncellemeleri için aylık retainer önerisi.",createdAt:Date.now()-1e6},
+  ];
+  DB.inbox=[
+    {id:uid(),text:"Kafe Mola menü revizesini gönder",done:false,createdAt:Date.now()},
+    {id:uid(),text:"TechNova 2026-003 faturasını takip et",done:false,createdAt:Date.now()-1e3},
+    {id:uid(),text:"Lila için moodboard hazırla",done:true,createdAt:Date.now()-2e3},
+  ];
+  DB.settings={name:"Elif",studio:"Atölye Stüdyo",seeded:true};
+}
+
+/* ============ BOOT ============ */
+(async function init(){
+  const loaded=await Promise.all(COLLS.map(loadColl));
+  COLLS.forEach((c,i)=>{if(c==="settings")DB.settings=loaded[i]||{};else DB[c]=loaded[i]||[];});
+  if(!DB.settings||!DB.settings.seeded){
+    seed();
+    await Promise.all(COLLS.map(saveColl));
+  }
+  applyProfile();
+  go("dashboard");
+})();
+</script>
